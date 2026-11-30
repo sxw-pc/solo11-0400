@@ -4,3 +4,10 @@ __pycache__/
 *.sqlite
 *.db
 *.egg-info/
+venv/
+node_modules/
+.pytest_cache/
+.coverage
+.benchmarks/
+.env
+dist/
