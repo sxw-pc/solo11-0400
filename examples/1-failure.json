@@ -1,0 +1,18 @@
+{
+  "object_id": "podgroup-a",
+  "generation": 4,
+  "spec": {
+    "replicas": 3,
+    "image": "local/example:v4"
+  },
+  "submitted_at": 10,
+  "retry_budget": 2,
+  "events": [
+    {
+      "kind": "observe",
+      "generation": 3,
+      "at": 11,
+      "state": "Ready"
+    }
+  ]
+}

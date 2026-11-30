@@ -1,0 +1,104 @@
+{
+  "id": "demo",
+  "version": 2,
+  "body": {
+    "namespace": "prod",
+    "allowed_namespaces": [
+      "prod"
+    ],
+    "pod_uid": "pod-a",
+    "requested_uid": "pod-a",
+    "commands": [
+      "read"
+    ],
+    "allowed_commands": [
+      "read"
+    ],
+    "container": "app",
+    "allowed_containers": [
+      "app"
+    ],
+    "revoked": false,
+    "restart_epoch": 1,
+    "authorized_epoch": 1,
+    "write": false,
+    "existing_writer": false,
+    "session_epoch": 1,
+    "segments": [
+      1,
+      2
+    ],
+    "expected": 2,
+    "executed": false,
+    "source_labels": [
+      "team-a"
+    ],
+    "selector": [
+      "team-a"
+    ],
+    "rules": [
+      "get:pods"
+    ],
+    "withdrawn": false,
+    "role_version": 1,
+    "request": "get:pods",
+    "bound_namespaces": [
+      "prod"
+    ],
+    "source_version": 1,
+    "used_at": 1,
+    "revoked_at": 2,
+    "late": false,
+    "acknowledged": true,
+    "desired": 4,
+    "observed": 3,
+    "latest_intent": 4,
+    "late_observation": 3,
+    "error_class": "transient",
+    "attempts": 0,
+    "budget": 3,
+    "generation": 4,
+    "effect_confirmed": true,
+    "duplicate_effect": false,
+    "enabled_namespaces": [
+      "prod"
+    ],
+    "manual_proxy": false,
+    "auto_inject": true,
+    "security_compatible": true,
+    "required_protocols": [
+      "http"
+    ],
+    "proxy_protocols": [
+      "http"
+    ],
+    "previous_generation": 1,
+    "rollback_generation": 1,
+    "failed": false,
+    "app_ready": true,
+    "proxy_ready": true,
+    "restarting": false,
+    "connection_drain": true,
+    "proxy_generation": 2,
+    "resources": {
+      "pods": [
+        "get",
+        "list"
+      ]
+    },
+    "partial": false,
+    "session_revision": 1,
+    "revision": 1,
+    "resource": "pods",
+    "operation": "get",
+    "selected_version": "v1",
+    "compatible_versions": [
+      "v1"
+    ],
+    "read_only": false,
+    "negotiated_revision": 1,
+    "business_denied": false,
+    "unsupported": false,
+    "server_withdrew": false
+  }
+}

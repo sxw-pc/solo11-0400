@@ -1,0 +1,24 @@
+{
+  "object_id": "podgroup-a",
+  "generation": 4,
+  "spec": {
+    "replicas": 3,
+    "image": "local/example:v4"
+  },
+  "submitted_at": 10,
+  "retry_budget": 2,
+  "events": [
+    {
+      "kind": "attempt",
+      "at": 12,
+      "error_class": "transient"
+    },
+    {
+      "kind": "attempt",
+      "at": 14,
+      "error_class": null,
+      "effect_id": "effect-4",
+      "effect_confirmed": true
+    }
+  ]
+}
