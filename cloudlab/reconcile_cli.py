@@ -4,6 +4,7 @@ import argparse
 import json
 import sqlite3
 from .reconcile import ReconcileBook
+from .reconcile_report import build_report
 
 
 def run(db_path: str, scenario: dict, command='demo') -> dict:
@@ -38,7 +39,8 @@ def run(db_path: str, scenario: dict, command='demo') -> dict:
             else:
                 raise ValueError('unknown event kind')
         terminal = book.outcome(object_id, generation)
-        return {'outcome': terminal['status'], 'trace': trace, 'terminal': terminal}
+        return {'outcome': terminal['status'], 'trace': trace, 'terminal': terminal,
+                'evidence_report': build_report(book, object_id, generation)}
     finally:
         db.close()
 

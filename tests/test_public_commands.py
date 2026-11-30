@@ -21,6 +21,7 @@ class PublicCommandTests(unittest.TestCase):
         failed = self.execute('desired-generation', self.case(1, 'failure'))
         self.assertTrue(normal['trace'][1]['counts_for_latest'])
         self.assertFalse(failed['trace'][1]['counts_for_latest'])
+        self.assertEqual(failed['evidence_report']['stale_observation_count'],1)
 
     def test_retry_budget_changes_terminal(self):
         self.assertEqual(self.execute('reconcile-retry', self.case(2, 'normal'))['outcome'],
@@ -34,6 +35,7 @@ class PublicCommandTests(unittest.TestCase):
         failure = self.execute('terminal-accounting', self.case(3, 'failure'))
         self.assertEqual(failure['outcome'], 'isolated')
         self.assertEqual(failure['trace'][-1]['outcome'], 'duplicate-effect-blocked')
+        self.assertEqual(failure['evidence_report']['blocked_duplicate_replays'],['r1'])
 
 
 if __name__ == '__main__':
