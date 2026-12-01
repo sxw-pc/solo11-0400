@@ -1,0 +1,19 @@
+{
+  "object_id": "podgroup-a",
+  "steps": [
+    {"op": "submit", "generation": 1, "at": 1, "spec": {"replicas": 2}},
+    {"op": "acquire", "controller": "old", "at": 2},
+    {"op": "advance", "controller": "old", "generation": 1, "at": 3},
+    {"op": "issue", "controller": "old", "generation": 1, "at": 3},
+    {"op": "deliver", "controller": "old", "target": "t1", "at": 4},
+    {"op": "deliver", "controller": "old", "target": "t2", "at": 4},
+    {"op": "commit", "controller": "old", "target": "t2", "at": 5, "record_receipt": false},
+    {"op": "acquire", "controller": "new", "at": 6},
+    {"op": "reconcile", "controller": "new", "generation": 1, "at": 7},
+    {"op": "commit", "controller": "old", "target": "t1", "at": 8},
+    {"op": "submit", "generation": 2, "at": 9, "spec": {"replicas": 4}},
+    {"op": "reconcile", "controller": "new", "generation": 2, "at": 10},
+    {"op": "acquire", "controller": "old", "at": 11, "steal": false},
+    {"op": "reconcile", "controller": "old", "generation": 2, "at": 12}
+  ]
+}

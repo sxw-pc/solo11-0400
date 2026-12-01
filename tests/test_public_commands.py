@@ -37,6 +37,19 @@ class PublicCommandTests(unittest.TestCase):
         self.assertEqual(failure['trace'][-1]['outcome'], 'duplicate-effect-blocked')
         self.assertEqual(failure['evidence_report']['blocked_duplicate_replays'],['r1'])
 
+    def test_handoff_command_reports_real_target_state(self):
+        scenario = json.loads((EXAMPLES / 'handoff-workflow.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as folder:
+            result = run(str(pathlib.Path(folder) / 'handoff.sqlite'), scenario, 'handoff')
+        self.assertEqual(result['terminal']['1']['status'], 'succeeded')
+        self.assertEqual(result['terminal']['2']['status'], 'succeeded')
+        self.assertEqual(result['targets']['t1']['write_effect_count'], 2)
+        self.assertEqual(result['targets']['t2']['write_effect_count'], 2)
+        # The stale old permit was refused at the target's submit point.
+        self.assertTrue(result['targets']['t1']['rejections'])
+        self.assertEqual(result['reports']['1']['outcome'], 'succeeded')
+        self.assertTrue(result['reports']['1']['write_authority']['blocked_old_requests'])
+
 
 if __name__ == '__main__':
     unittest.main()
